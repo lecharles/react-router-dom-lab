@@ -8,7 +8,7 @@ import { useState } from 'react';
 
 const App = () => {
   // App owns state and handlers. Child components receive them as props
-  // addMailbox will be passed down to MailboxForm. mailboxes is passed down to MailboxList and MailboxDetails
+  // addMailbox will be passed down to MailboxForm. mailboxes passed down to MailboxList and MailboxDetails
   const [mailboxes, setMailboxes] = useState([]);
   const addMailbox = (formData) => {
     const newMailbox = { ...formData, _id: Date.now() };
@@ -21,9 +21,9 @@ const App = () => {
         {/* Route expects two props: path (the URL) and element (the JSX to render) */}
         {/* https://reactrouter.com/api/components/Route */}
         <Route path="/" element={<main><h1>Post Office</h1></main>} />
-        <Route path="/mailboxes" element={<MailboxList />} />
-        <Route path="/new-mailbox" element={<MailboxForm />} />
-        <Route path="/mailboxes/:mailboxId" element={<MailboxDetails />} />
+        <Route path="/mailboxes" element={<MailboxList mailboxes={mailboxes} />} />
+        <Route path="/new-mailbox" element={<MailboxForm addMailbox={addMailbox} />} />
+        <Route path="/mailboxes/:mailboxId" element={<MailboxDetails mailboxes={mailboxes} />} />
       </Routes>
     </>
   );
